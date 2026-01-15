@@ -6,6 +6,7 @@ import { db, auth} from "./firebase.js";
 function App() {
   const [people, setPeople] = useState([]);
   const [names, setNames] = useState([]);
+  const [id, setId] = useState([]);
   const [phones, setPhones] = useState([]);
   const [searchName, setSearchName] = useState("");
    useEffect(() => {
@@ -15,9 +16,10 @@ function App() {
       const querySnapshot =  getDocs(q);
       querySnapshot.then((snapshot)=>{
         snapshot.forEach((doc) => {
+          setId(doc.data().id);
           setNames(doc.data().name);
           setPhones(doc.data().phone);
-         people.push({id:doc.id, name:doc.data().name, phone:doc.data().phone});
+         people.push({id:doc.data().id, name:doc.data().name, phone:doc.data().phone});
          setPeople(people);
 
         });
@@ -37,7 +39,8 @@ function App() {
         <ul className='list-group mb-4'>
         {people.map(person =>(
             <li key={person.id} className='list-group-item'>
-                <h4 >{person.name}</h4>
+              <br/>
+                <h4 >{person.id} | {person.name}</h4>
                 <p>{person.phone}</p>
             </li>
         ))}
